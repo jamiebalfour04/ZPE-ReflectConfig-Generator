@@ -1,0 +1,45 @@
+function buildFunctionList()
+
+    $result = []
+
+    $functions = list_zpe_functions()
+
+    for each ($category in map_get_keys($functions))
+
+        $funcList = $functions[$category]
+
+        for ($i = 0 to count($funList) - 1)
+
+            $fname = $funcList[$i]
+
+            $methodList = []
+
+            list_add_element(&$methodList, [
+                "name" => "MainMethod",
+                "parameterTypes" => [
+                    "jamiebalfour.zpe.interfaces.ZPEType[]",
+                    "jamiebalfour.zpe.core.ZPERuntimeEnvironment"
+                ]
+            ])
+
+            list_add_element(&$methodList, [
+                "name" => "ManualHeader",
+                "parameterTypes" => []
+            ])
+
+            list_add_element(&$result, [
+                "name" => "jamiebalfour.zpe.core.YASSPredefinedFunctions$" & $fname,
+                "methods" => $methodList
+            ])
+
+        end for
+
+    end for
+
+    return $result
+
+end function
+
+
+$functions = buildFunctionList()
+print(json_encode($functions))
